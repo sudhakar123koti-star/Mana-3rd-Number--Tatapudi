@@ -1,0 +1,14 @@
+{
+  "name": "mana-3rd-ward-tatapudi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mana 3rd Ward Tatapudi App",
+  "scripts": {
+    "start": "vite --host 0.0.0.0",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "vite": "^6.0.0"
+  },
+  "devDependencies": {}
+}
