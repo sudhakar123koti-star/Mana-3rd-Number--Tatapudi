@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mana 3rd Ward - Tatapudi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:#f1f5f2;color:#173b2a}
+header{background:#12633e;color:white;text-align:center;padding:28px 15px;border-radius:0 0 25px 25px}
+header h1{margin:5px;font-size:26px}
+header p{margin:8px}
+main{padding:18px;max-width:520px;margin:auto}
+.card{background:white;padding:18px;margin:14px 0;border-radius:15px;box-shadow:0 3px 12px #0001}
+h2{font-size:19px}
+button{background:#137647;color:white;border:0;padding:14px;border-radius:10px;width:100%;font-size:16px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
+footer{text-align:center;padding:20px;color:#567}
+</style>
+</head>
+<body>
+<header>
+<h1>మన 3వ వార్డు</h1>
+<p>తాతపూడి గ్రామ పంచాయతీ</p>
+<h2>WARD NO. 03</h2>
+<p>మీ సమస్య – మా బాధ్యత</p>
+</header>
+<main>
+<div class="card">
+<h2>🙏 స్వాగతం</h2>
+<p>మీ వార్డు సమస్యలను మాకు తెలియజేయండి.</p>
+</div>
+<div class="card">
+<h2>📝 సమస్య నమోదు</h2>
+<form id="complaint">
+<input id="name" placeholder="మీ పేరు" required>
+<input id="phone" placeholder="మొబైల్ నంబర్" type="tel" required>
+<select id="type" required>
+<option value="">సమస్య రకం ఎంచుకోండి</option>
+<option>రోడ్లు</option>
+<option>డ్రైనేజీ</option>
+<option>వీధి దీపాలు</option>
+<option>తాగునీరు</option>
+<option>పారిశుధ్యం</option>
+<option>ఇతర సమస్యలు</option>
+</select>
+<textarea id="details" placeholder="మీ సమస్య వివరించండి" required></textarea>
+<button type="submit">సమస్య పంపండి</button>
+</form>
+</div>
+<div class="card">
+<h2>📞 సంప్రదింపు</h2>
+<p>WhatsApp ద్వారా సంప్రదించండి</p>
+<button onclick="window.open('https://wa.me/919121460311','_blank')">WhatsApp తెరవండి</button>
+</div>
+</main>
+<footer>Mana 3rd Ward – Tatapudi © 2026</footer>
+<script>
+document.getElementById('complaint').addEventListener('submit',function(e){
+e.preventDefault();
+let msg="3వ వార్డు సమస్య\nపేరు: "+name.value+"\nఫోన్: "+phone.value+"\nసమస్య: "+type.value+"\nవివరాలు: "+details.value;
+window.open("https://wa.me/919121460311?text="+encodeURIComponent(msg),"_blank");
+});
+</script>
+</body>
+</html>
