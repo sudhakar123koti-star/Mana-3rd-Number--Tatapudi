@@ -1,67 +1,105 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="te">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mana 3rd Ward - Tatapudi</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12633e">
+<title>మన 3వ వార్డు – తాతపూడి</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:sans-serif;background:#f1f5f2;color:#173b2a}
-header{background:#12633e;color:white;text-align:center;padding:28px 15px;border-radius:0 0 25px 25px}
-header h1{margin:5px;font-size:26px}
-header p{margin:8px}
-main{padding:18px;max-width:520px;margin:auto}
-.card{background:white;padding:18px;margin:14px 0;border-radius:15px;box-shadow:0 3px 12px #0001}
-h2{font-size:19px}
-button{background:#137647;color:white;border:0;padding:14px;border-radius:10px;width:100%;font-size:16px}
-input,textarea,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:9px;font-size:16px}
-footer{text-align:center;padding:20px;color:#567}
+:root{--green:#12633e;--green2:#198754;--bg:#f2f7f3;--ink:#183328;--muted:#66766d;--line:#dce8df;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Telugu",sans-serif}
+header{background:linear-gradient(135deg,#0c5132,#198754);color:#fff;padding:24px 16px;text-align:center}
+header h1{font-size:24px;margin:0 0 6px}header p{margin:0;opacity:.92}
+main{max-width:760px;margin:20px auto;padding:0 14px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #12351b0b}
+h2{font-size:19px;margin:0 0 14px;color:var(--green)}
+label{display:block;font-weight:650;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd9cf;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+button{border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;background:var(--green);color:#fff;cursor:pointer;margin-top:12px}
+button.secondary{background:#e8f2eb;color:var(--green)}button:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.note{color:var(--muted);font-size:13px}.status{padding:4px 9px;border-radius:99px;background:#edf5ef;color:#17613b;font-size:13px;font-weight:700;display:inline-block}
+.item{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0}
+.item p{margin:7px 0}.hidden{display:none!important}.msg{padding:10px;border-radius:9px;margin:10px 0;background:#edf5ef;color:#17613b}.msg.error{background:#fff0ef;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f0f7f2;border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:480px){header h1{font-size:21px}.card{padding:15px}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header>
-<h1>మన 3వ వార్డు</h1>
-<p>తాతపూడి గ్రామ పంచాయతీ</p>
-<h2>WARD NO. 03</h2>
-<p>మీ సమస్య – మా బాధ్యత</p>
-</header>
+<header><h1>మన 3వ వార్డు – తాతపూడి</h1><p>మీ సమస్య – మా బాధ్యత</p></header>
 <main>
-<div class="card">
-<h2>🙏 స్వాగతం</h2>
-<p>మీ వార్డు సమస్యలను మాకు తెలియజేయండి.</p>
+<section class="card" id="loginCard">
+<h2>మొబైల్ నంబర్‌తో లాగిన్</h2>
+<label for="phone">మొబైల్ నంబర్</label>
+<input id="phone" type="tel" inputmode="tel" placeholder="10 అంకెల మొబైల్ నంబర్" autocomplete="tel">
+<div id="recaptcha-container"></div>
+<button id="sendOtp">OTP పంపండి</button>
+<div id="otpArea" class="hidden">
+<label for="otp">SMS ద్వారా వచ్చిన OTP</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="OTP నమోదు చేయండి">
+<button id="verifyOtp">లాగిన్ చేయండి</button>
 </div>
+<div id="loginMsg" aria-live="polite"></div>
+<p class="note">మీ మొబైల్‌కు వచ్చిన OTP ద్వారా మాత్రమే ఫిర్యాదు నమోదు చేయవచ్చు.</p>
+</section>
+
+<section id="appArea" class="hidden">
 <div class="card">
-<h2>📝 సమస్య నమోదు</h2>
-<form id="complaint">
-<input id="name" placeholder="మీ పేరు" required>
-<input id="phone" placeholder="మొబైల్ నంబర్" type="tel" required>
-<select id="type" required>
-<option value="">సమస్య రకం ఎంచుకోండి</option>
-<option>రోడ్లు</option>
-<option>డ్రైనేజీ</option>
-<option>వీధి దీపాలు</option>
-<option>తాగునీరు</option>
-<option>పారిశుధ్యం</option>
-<option>ఇతర సమస్యలు</option>
-</select>
-<textarea id="details" placeholder="మీ సమస్య వివరించండి" required></textarea>
-<button type="submit">సమస్య పంపండి</button>
-</form>
+<div class="row" style="align-items:center"><div><b id="signedPhone"></b><div class="note">లాగిన్ అయ్యారు</div></div><button class="secondary" id="signOut" style="flex:0 0 auto">లాగ్ అవుట్</button></div>
 </div>
-<div class="card">
-<h2>📞 సంప్రదింపు</h2>
-<p>WhatsApp ద్వారా సంప్రదించండి</p>
-<button onclick="window.open('https://wa.me/919121460311','_blank')">WhatsApp తెరవండి</button>
-</div>
+<section class="card" id="residentArea">
+<h2>మీ సమస్యను నమోదు చేయండి</h2>
+<label for="personName">మీ పేరు</label><input id="personName" maxlength="80" placeholder="పేరు నమోదు చేయండి">
+<label for="type">సమస్య రకం</label>
+<select id="type"><option value="">ఎంచుకోండి</option><option>రోడ్లు</option><option>డ్రైనేజీ</option><option>వీధి దీపాలు</option><option>తాగునీరు</option><option>పారిశుధ్యం</option><option>ఇతర సమస్య</option></select>
+<label for="details">సమస్య వివరాలు</label><textarea id="details" maxlength="1500" placeholder="మీ సమస్యను వివరంగా రాయండి"></textarea>
+<button id="submitComplaint">ఫిర్యాదు పంపండి</button><div id="submitMsg" aria-live="polite"></div>
+</section>
+<section class="card"><h2>మీ ఫిర్యాదుల స్థితి</h2><div id="myComplaints"><p class="note">లోడ్ అవుతోంది…</p></div></section>
+<section class="card hidden" id="adminArea">
+<h2>అడ్మిన్ డాష్‌బోర్డ్</h2>
+<div class="stats"><div class="stat"><b id="pendingCount">0</b>పెండింగ్</div><div class="stat"><b id="progressCount">0</b>పనిలో ఉంది</div><div class="stat"><b id="resolvedCount">0</b>పరిష్కారం</div></div>
+<button id="exportCsv" class="secondary">CSV డౌన్‌లోడ్</button>
+<div id="allComplaints"></div>
+</section>
+</section>
+<footer>మన 3వ వార్డు – తాతపూడి గ్రామ పంచాయతీ</footer>
 </main>
-<footer>Mana 3rd Ward – Tatapudi © 2026</footer>
-<script>
-document.getElementById('complaint').addEventListener('submit',function(e){
-e.preventDefault();
-let msg="3వ వార్డు సమస్య\nపేరు: "+name.value+"\nఫోన్: "+phone.value+"\nసమస్య: "+type.value+"\nవివరాలు: "+details.value;
-window.open("https://wa.me/919121460311?text="+encodeURIComponent(msg),"_blank");
-});
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {getAuth,RecaptchaVerifier,signInWithPhoneNumber,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {getFirestore,collection,addDoc,query,where,orderBy,onSnapshot,serverTimestamp,updateDoc,doc,getDocs} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCNHSkbCcTxinoGkdXrHvrbRE5UiD0Hr9w",
+ authDomain:"mana-3rd-ward-tatapudi.firebaseapp.com",
+ projectId:"mana-3rd-ward-tatapudi",
+ storageBucket:"mana-3rd-ward-tatapudi.firebasestorage.app",
+ messagingSenderId:"935021485964",
+ appId:"1:935021485964:web:93ff764edbf3028b5d80a9",
+ measurementId:"G-7N71MB2BKZ"
+};
+const ADMIN_PHONE="+919121460311";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let confirmation=null,recaptcha=null,unsubscribeMine=null,unsubscribeAdmin=null,latestAdminRows=[];
+const show=(id,on)=>$(id).classList.toggle("hidden",!on);
+const message=(id,text,error=false)=>{$(id).textContent=text;$(id).className=error?"msg error":"msg";};
+function normalizePhone(v){let s=v.trim().replace(/[()\s-]/g,"");if(/^\d{10}$/.test(s))return "+91"+s;if(/^\+91\d{10}$/.test(s))return s;throw new Error("సరైన 10 అంకెల భారతీయ మొబైల్ నంబర్ నమోదు చేయండి.");}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dateText(ts){try{return ts?.toDate?ts.toDate().toLocaleString("te-IN"): "ఇప్పుడే"}catch{return "—"}}
+function stopListeners(){if(unsubscribeMine){unsubscribeMine();unsubscribeMine=null}if(unsubscribeAdmin){unsubscribeAdmin();unsubscribeAdmin=null}}
+$("sendOtp").onclick=async()=>{try{$("sendOtp").disabled=true;message("loginMsg","OTP పంపిస్తున్నాం…");const phone=normalizePhone($("phone").value);if(!recaptcha)recaptcha=new RecaptchaVerifier(auth,"recaptcha-container",{});confirmation=await signInWithPhoneNumber(auth,phone,recaptcha);show("otpArea",true);message("loginMsg","OTP పంపించాం. SMS చూడండి.");}catch(e){message("loginMsg",e.message||"OTP పంపలేకపోయాం. మళ్లీ ప్రయత్నించండి.",true);if(recaptcha){try{recaptcha.clear()}catch{}recaptcha=null}}finally{$("sendOtp").disabled=false}};
+$("verifyOtp").onclick=async()=>{try{if(!confirmation)throw new Error("ముందుగా OTP పంపండి.");await confirmation.confirm($("otp").value.trim());message("loginMsg","లాగిన్ విజయవంతం.");}catch(e){message("loginMsg",e.message||"OTP తప్పుగా ఉంది.",true)}};
+$("signOut").onclick=async()=>{stopListeners();await signOut(auth)};
+$("submitComplaint").onclick=async()=>{try{const user=auth.currentUser;if(!user)throw new Error("మళ్లీ లాగిన్ అవ్వండి.");const name=$("personName").value.trim(),type=$("type").value,details=$("details").value.trim();if(!name||!type||!details)throw new Error("పేరు, సమస్య రకం, వివరాలు అన్నీ నమోదు చేయండి.");$("submitComplaint").disabled=true;const refNo="W3-"+Date.now().toString().slice(-8);await addDoc(collection(db,"Complaints"),{name,phone:user.phoneNumber,type,details,status:"Pending",refNo,createdAt:serverTimestamp()});$("personName").value="";$("type").value="";$("details").value="";message("submitMsg","ఫిర్యాదు నమోదైంది. మీ రిఫరెన్స్ నంబర్: "+refNo);}catch(e){message("submitMsg",e.message||"ఫిర్యాదు నమోదు కాలేదు.",true)}finally{$("submitComplaint").disabled=false}};
+function complaintCard(row,admin=false){const d=row.data;let controls="";if(admin){controls=`<label for="st-${esc(row.id)}">స్థితి మార్చండి</label><select id="st-${esc(row.id)}" data-status="${esc(row.id)}"><option ${d.status==="Pending"?"selected":""} value="Pending">పెండింగ్</option><option ${d.status==="In Progress"?"selected":""} value="In Progress">పనిలో ఉంది</option><option ${d.status==="Resolved"?"selected":""} value="Resolved">పరిష్కారం</option></select>`}
+return `<article class="item"><b>${esc(d.refNo||row.id)}</b> <span class="status">${esc(d.status||"Pending")}</span><p><b>${esc(d.type||"")}</b></p>${admin?`<p>పేరు: ${esc(d.name)} | ఫోన్: ${esc(d.phone)}</p>`:""}<p>${esc(d.details)}</p><p class="note">తేదీ: ${dateText(d.createdAt)}</p>${controls}</article>`}
+function startResident(user){const q=query(collection(db,"Complaints"),where("phone","==",user.phoneNumber),orderBy("createdAt","desc"));unsubscribeMine=onSnapshot(q,snap=>{$("myComplaints").innerHTML=snap.empty?"ఇంకా ఫిర్యాదులు నమోదు చేయలేదు.":snap.docs.map(x=>complaintCard({id:x.id,data:x.data()})).join("")},e=>{$("myComplaints").textContent="ఫిర్యాదులు లోడ్ కాలేదు: "+e.message})}
+function startAdmin(){const q=query(collection(db,"Complaints"),orderBy("createdAt","desc"));unsubscribeAdmin=onSnapshot(q,snap=>{latestAdminRows=snap.docs.map(x=>({id:x.id,data:x.data()}));const rows=latestAdminRows;$("pendingCount").textContent=rows.filter(x=>x.data.status==="Pending").length;$("progressCount").textContent=rows.filter(x=>x.data.status==="In Progress").length;$("resolvedCount").textContent=rows.filter(x=>x.data.status==="Resolved").length;$("allComplaints").innerHTML=rows.length?rows.map(x=>complaintCard(x,true)).join(""):"ఫిర్యాదులు లేవు.";},e=>message("allComplaints","డేటా లోడ్ కాలేదు: "+e.message,true))}
+$("allComplaints").addEventListener("change",async e=>{const id=e.target.dataset.status;if(!id)return;try{await updateDoc(doc(db,"Complaints",id),{status:e.target.value});}catch(err){alert("స్థితి మార్చలేకపోయాం: "+err.message)}});
+$("exportCsv").onclick=()=>{const rows=[["Reference","Name","Phone","Type","Details","Status","Created"] ,...latestAdminRows.map(x=>[x.data.refNo,x.data.name,x.data.phone,x.data.type,x.data.details,x.data.status,dateText(x.data.createdAt)])];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="ward3-complaints.csv";a.click();URL.revokeObjectURL(a.href)};
+onAuthStateChanged(auth,user=>{stopListeners();show("loginCard",!user);show("appArea",!!user);if(!user)return;$("signedPhone").textContent=user.phoneNumber||"";const isAdmin=user.phoneNumber===ADMIN_PHONE;show("adminArea",isAdmin);show("residentArea",!isAdmin);if(isAdmin)startAdmin();else startResident(user)});
 </script>
-</body>
-</html>
+</body></html>
