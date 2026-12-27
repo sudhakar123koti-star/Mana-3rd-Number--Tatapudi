@@ -35,6 +35,31 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Configure QR Deep Link
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("android/app/src/main/AndroidManifest.xml")
+          xml = path.read_text()
+
+          if 'android:scheme="mana3rdward"' not in xml:
+              intent_filter = """
+                  <intent-filter>
+                      <action android:name="android.intent.action.VIEW" />
+                      <category android:name="android.intent.category.DEFAULT" />
+                      <category android:name="android.intent.category.BROWSABLE" />
+                      <data android:scheme="mana3rdward" android:host="open" />
+                  </intent-filter>
+              """
+              match = re.search(r'</activity\s*>', xml)
+              if not match:
+                  raise SystemExit("No activity found in AndroidManifest.xml")
+              xml = xml[:match.start()] + intent_filter + xml[match.start():]
+              path.write_text(xml)
+          PY
+
       - name: Sync Android
         run: npx cap sync android
 
